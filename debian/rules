@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+export CPPFLAGS=-DLPAC_VERSION_H_ -DLPAC_VERSION=\"v$(shell dpkg-parsechangelog \
+	| grep ^Version: | cut -d' ' -f2 | cut -d- -f1)\"
+
+%:
+	dh $@ --buildsystem=cmake
+
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+	-DLPAC_DYNAMIC_DRIVERS=ON -DLPAC_DYNAMIC_LIBEUICC=ON \
+	-DLPAC_WITH_APDU_MBIM=ON
+
+
+# -DLPAC_WITH_APDU_QMI=ON requires build dependency for libqmi-glib-dev >= 1.35.6

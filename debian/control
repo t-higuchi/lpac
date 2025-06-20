@@ -1,0 +1,35 @@
+Source: lpac
+Section: misc
+Priority: optional
+Maintainer: Takahide Higuchi <takahidehiguchi@gmail.com>
+Rules-Requires-Root: no
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ pkg-config, libpcsclite-dev, libcurl4-openssl-dev, zip,
+ libmbim-glib-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/estkme-group/lpac
+
+Package: lpac
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: cross-platform local profile agent program compatible with SGP.22 version 2.2.2
+ lpac is a cross-platform local profile agent program, compatible with SGP.22 version 2.2.2
+
+Package: libeuicc-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends:
+ libeuicc (= ${binary:Version}),
+ ${misc:Depends},
+Description: SGP.22 protocol library
+
+Package: libeuicc
+Architecture: any
+Multi-Arch: same
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: SGP.22 protocol library
